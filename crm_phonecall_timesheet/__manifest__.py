@@ -10,7 +10,11 @@
         "hr_timesheet",
         "crm_phonecall",
     ],
-    "data": ["views/crm_phonecall_view.xml", "views/hr_timesheet_view.xml"],
+    "data": [
+        "demo/crm_phonecall.xml",
+        "views/crm_phonecall_view.xml",
+        "views/hr_timesheet_view.xml",
+    ],
     "author": "Tecnativa, " "Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/timesheet",
     "license": "AGPL-3",
