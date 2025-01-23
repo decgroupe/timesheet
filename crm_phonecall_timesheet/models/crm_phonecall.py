@@ -43,7 +43,6 @@ class CrmPhonecall(models.Model):
             "name": vals.get("name", self.name),
             "project_id": project_id,
             "unit_amount": unit_amount / 60.0,
-            "code": "phone",
         }
         return res
 
@@ -56,14 +55,12 @@ class CrmPhonecall(models.Model):
         res = super().create(vals)
         return res
 
-    @api.multi
     def write(self, vals):
         AccountAnalitycLineObj = self.env["account.analytic.line"]
         for record in self:
             timesheet = AccountAnalitycLineObj.search(
                 [
                     ("phonecall_id", "=", record.id),
-                    ("code", "=", "phone"),
                 ]
             )
             project_id = vals.get("project_id", record.project_id.id)
@@ -87,7 +84,6 @@ class CrmPhonecall(models.Model):
                 vals["timesheet_ids"] = [(0, 0, self._timesheet_prepare(vals))]
         return super().write(vals)
 
-    @api.multi
     def button_end_call(self):
         end_date = datetime.now()
         for call in self:
